@@ -1,8 +1,10 @@
-      - name: Extract Android Project
-        run: |
-          unzip -o TWOM-Level-Tracker-v1.0-source-.zip -d extracted
-          cp -a extracted/TWOM-Level-Tracker/. .
-          rm -rf extracted
+      name: Build TWOM Level Tracker APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
 
       - name: Verify Gradle Files
         run: |
